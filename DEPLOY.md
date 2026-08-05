@@ -7,8 +7,9 @@ Official docs: [Quickstart](https://laravel.com/cloud/docs/quickstart) · [Envir
 ## Blockers checklist (do these first)
 
 1. **Own Git repo for this app** — this directory must be its own repository with a remote Cloud can access (not the parent `Documents` tree / unrelated remotes).
-2. **Push to GitHub** (or GitLab/Bitbucket) and connect that provider under Laravel Cloud → Account settings → Source control.
-3. **Authenticate Cloud CLI** (optional but recommended):
+2. **Push to GitHub** (or GitLab/Bitbucket). Example remote already intended for this project: `git@github.com:leonhail-nell/laravel-shopify-store.git`.
+3. **Connect GitHub inside Laravel Cloud** — Account settings → **Source control** → connect GitHub and grant the [Laravel Cloud GitHub App](https://github.com/apps/laravel-cloud-app/installations/select_target) access to `laravel-shopify-store`. Without this, `cloud ship` / app create can fail with a non-JSON redirect (`Syntax error` in the CLI).
+4. **Authenticate Cloud CLI** (optional but recommended):
 
 ```bash
 # CLI binary (already installable from GitHub releases)
