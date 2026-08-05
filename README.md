@@ -10,7 +10,7 @@ Custom Laravel storefront with a local product cache, Shopify Storefront API car
 
 - PHP 8.3+
 - Composer
-- Node 20+
+- Node 22+ (see `.nvmrc`)
 - SQLite (default) or MySQL/Postgres
 - A Shopify development store + custom app
 
