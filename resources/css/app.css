@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Features/SupportPagination/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.{js,jsx,ts,tsx}';
+
+@theme {
+    --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+    --color-ink: #1c1914;
+    --color-sand: #e8dfd2;
+    --color-moss: #3f5a45;
+    --color-clay: #b86a45;
+    --color-mist: #f3eee6;
+}
+
+@layer base {
+    body {
+        @apply bg-[var(--color-mist)] text-[var(--color-ink)];
+        background-image:
+            radial-gradient(ellipse 80% 50% at 10% -10%, rgba(184, 106, 69, 0.18), transparent),
+            radial-gradient(ellipse 60% 40% at 100% 0%, rgba(63, 90, 69, 0.12), transparent),
+            linear-gradient(180deg, #f7f2ea 0%, #efe6d8 40%, #f3eee6 100%);
+        background-attachment: fixed;
+    }
+}
+
+@layer utilities {
+    .font-serif {
+        font-family: var(--font-serif);
+    }
+
+    .animate-rise {
+        animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .animate-fade {
+        animation: fade 0.7s ease both;
+    }
+
+    .animate-drawer {
+        animation: drawer 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes drawer {
+    from {
+        opacity: 0;
+        transform: translateX(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
